@@ -1,0 +1,15 @@
+CS 3368 - Mini-Shogi final model
+
+lopez_marco/ : original Alpha-Beta and final Alpha-Beta with late-move reduction
+soni_tejas/ : original Minimax and final Minimax with transposition-table cache
+
+Each folder has its own README.txt, source code, test_model.py, benchmark.py,
+results.csv and nodes_depth4.png. All benchmark numbers are measured, not made up.
+
+Verification performed in the creation environment:
+- Both final algorithms run and return legal opening moves.
+- Tejas cached Minimax matches original Minimax on tested positions/depths 1-4.
+- Marco selective algorithm can deviate from original best move/score.
+- This is a known trade-off and is explained in results.
+
+

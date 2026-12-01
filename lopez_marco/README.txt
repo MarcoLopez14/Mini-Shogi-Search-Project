@@ -1,35 +1,52 @@
-Marco Lopez - CS 3368 Mini-Shogi final model (study/implementation package)
+Marco Lopez - CS 3368 Final Model
+Alpha-Beta search with Late Move Reductions (LMR) for 5x5 Mini-Shogi
 
-Python 3.10+; standard library only.
+SETUP
+  Python 3.8 or newer. The models, tests and benchmark use only the standard library.
+  Only make_plot.py needs an extra package:  pip install matplotlib
+
+HOW TO RUN (from inside this folder)
+  python model_alpha_beta_lmr.py   one depth-4 search from the starting position
+  python test_model.py             checks legal moves and compares against the interim model
+  python benchmark.py              runs both models, rewrites results.csv
+  python make_plot.py              redraws nodes_by_depth.png from results.csv
 
 FILES
- mini_shogi.py              shared 5x5 Mini-Shogi game rules (from interim)
- model_alpha_beta_interim.py  unchanged interim Alpha-Beta baseline
- model_alpha_beta_lmr.py     final version: conservative Late Move Reduction
- benchmark.py               comparison using deterministic positions at depths 3 and 4
- results.csv                actual measured benchmark results (environment-dependent)
- test_model.py              legal-move and baseline comparison smoke tests
+  mini_shogi.py                 game rules shared with my teammate (board, moves, drops, promotion)
+  model_alpha_beta_interim.py   interim model: Alpha-Beta with captures and promotions ordered first
+  model_alpha_beta_lmr.py       final model: the interim search plus Late Move Reductions
+  test_model.py                 smoke tests
+  benchmark.py                  3 positions x depths 3, 4, 5, each timed 5 times (median kept)
+  results.csv                   benchmark output
+  make_plot.py                  bar chart of nodes searched
+  nodes_by_depth.png            the chart used in the slides
 
-RUN
- Open terminal in lopez_marco/ folder:
-    python model_alpha_beta_lmr.py
-    python test_model.py
-    python benchmark.py
+WHAT CHANGED FROM THE INTERIM MODEL
+  Moves are still sorted with captures and promotions first.
+  When 3 or more plies remain, a quiet move ranked 4th or later is first searched
+  one ply shallower than normal.
+  If that shallow result beats the best score found so far at the node, the move is
+  searched again at full depth before its score is used.
+  Captures, promotions, drops, moves that give check, and all moves made while in
+  check are never reduced.
 
-CHANGE FROM INTERIM
- Only later-ranked quiet moves are initially searched one ply shallower.
- Search first 3 moves, checking positions, captures, promotions, and drops normally.
- If a reduced-depth search looks better than previous best, verify at full depth.
- This is a heuristic selective search, but it is NOT mathematically guaranteed to
- return the same exact Minimax score or move. Look at results.csv for differences.
+WHAT TO EXPECT
+  LMR is a heuristic. It searches fewer nodes, but it is not guaranteed to return the
+  same move or score as full Alpha-Beta. results.csv has a same_move_as_interim column
+  so the differences are visible. In my runs the move differed in 2 of the 6 tests at
+  depths 4 and 5.
 
-METRICS
- nodes = number of uncached recursive search calls (not identical to board positions)
- cutoffs = Alpha-Beta cutoff events
- reductions = reduced-depth probes
- researches = full depth verifications after promising reduced probes
- time_ms = wall clock elapsed time and depends on your computer and load
+RESULT COLUMNS
+  nodes        recursive search calls
+  cutoffs      Alpha-Beta cutoffs
+  reductions   moves first searched at reduced depth
+  researches   reduced moves searched again at full depth
+  time_ms_median   median wall-clock time of 5 runs; depends on the computer
 
-LIMITATIONS
- The shared interim rules do not model repetitions or perpetual check.
- 
+DATA
+  No external data set. The three test positions are generated in benchmark.py:
+  the starting position, and the positions after the first legal move is played
+  once and twice.
+
+LIMITS
+  The rules do not handle repetition or perpetual check.

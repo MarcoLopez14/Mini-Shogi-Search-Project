@@ -3,6 +3,8 @@
 5x5 board, legal moves, captures, promotion, and piece drops.
 Repetition and perpetual check are not handled in this interim version.
 """
+from __future__ import annotations  # lets the type hints below load on Python 3.8 and 3.9 too
+
 from dataclasses import dataclass
 
 BOARD_SIZE = 5

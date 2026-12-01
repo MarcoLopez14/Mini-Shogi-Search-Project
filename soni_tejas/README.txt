@@ -1,35 +1,49 @@
-Tejas Soni - CS 3368 Mini-Shogi final model (study/implementation package)
+Tejas Soni - CS 3368 Final Model
+Minimax search with a transposition table for 5x5 Mini-Shogi
 
-Python 3.10+; standard library only.
+SETUP
+  Python 3.8 or newer. The models, tests and benchmark use only the standard library.
+  Only make_plot.py needs an extra package:  pip install matplotlib
+
+HOW TO RUN (from inside this folder)
+  python model_minimax_cache.py   one depth-3 search from the starting position
+  python test_model.py            checks the cached model returns the same move and score as the interim model
+  python benchmark.py             runs both models, rewrites results.csv
+  python make_plot.py             redraws nodes_depth4.png from results.csv
 
 FILES
- mini_shogi.py               shared 5x5 Mini-Shogi game rules (from interim)
- model_minimax_interim.py   unchanged interim Minimax baseline
- model_minimax_cache.py     final version: Minimax + transposition-table cache
- benchmark.py               comparison using deterministic positions at depths 3 and 4
- results.csv                actual measured benchmark results (environment-dependent)
- test_model.py              equality tests against original Minimax + warm cache
+  mini_shogi.py              game rules shared with my teammate (board, moves, drops, promotion)
+  model_minimax_interim.py   interim model: depth-limited Minimax
+  model_minimax_cache.py     final model: the same Minimax plus a transposition table
+  test_model.py              equality tests at depths 1 to 4 on three positions
+  benchmark.py               3 positions x depths 3 and 4, each timed 5 times (median kept)
+  results.csv                benchmark output
+  make_plot.py               bar chart of nodes searched
+  nodes_depth4.png           the chart used in the slides
 
-RUN
- Open terminal in soni_tejas/ folder:
-    python model_minimax_cache.py
-    python test_model.py
-    python benchmark.py
+WHAT CHANGED FROM THE INTERIM MODEL
+  The interim Minimax searched the same position again every time a different move
+  order reached it. The final model keeps a Python dictionary of scores it has
+  already computed. The key is (full game state, remaining depth, root player).
+  The game state includes the board, both hands and the side to move.
+  Before searching a position the model looks it up. On a hit it returns the stored
+  score. On a miss it searches the position and stores the result.
+  Only exact Minimax values are stored, so the move and score do not change.
+  The dictionary is cleared at the start of each choose() call unless
+  clear_cache=False is passed.
 
-CHANGE FROM INTERIM
- Store exact Minimax values in a Python dictionary keyed by (immutable full
- board state incl. hands/player turn, remaining search depth, root player).
- Check cache before recurring; avoid recomputing repeated positions.
- Entries are cleared for each independent choose() call by default.
- clear_cache=False allows safe reuse if you want to demonstrate warm-cache hits.
+RESULT COLUMNS
+  nodes            positions actually searched (cache hits are not counted)
+  hits             lookups answered from the dictionary
+  cache_entries    entries stored at the end of the search
+  time_ms_median   median wall-clock time of 5 runs; depends on the computer
 
-METRICS
- nodes = full Minimax evaluations performed, excluding cache hits
- hits = recursive calls answered directly from cache
- cache_entries = number of distinct cached (position,depth,root) keys
- time_ms = wall-clock elapsed time and depends on your computer and load
+DATA
+  No external data set. The three test positions are generated in benchmark.py:
+  the starting position, and the positions after the first legal move is played
+  once and twice.
 
-LIMITATIONS
- Caching adds hashing/memory overhead. At small depths it can be slower,
- even when it evaluates fewer nodes (look at results.csv).
- The shared interim rules do not model repetitions or perpetual check.
+LIMITS
+  The dictionary costs memory and hashing time. At depth 3 the cached model searches
+  about a third fewer nodes but is not reliably faster.
+  The rules do not handle repetition or perpetual check.

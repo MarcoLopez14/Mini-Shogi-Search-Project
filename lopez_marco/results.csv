@@ -1,13 +1,19 @@
-position,depth,model,move,score,nodes,time_ms,cutoffs,reductions,researches
-initial,3,interim_alpha_beta,"(4, 1)->(2, 3)",209,363,21.538,58,0,0
-initial,3,final_alpha_beta_lmr,"(4, 1)->(2, 3)",209,363,21.584,58,0,0
-initial,4,interim_alpha_beta,"(4, 1)->(3, 2)",-200,2048,145.005,344,0,0
-initial,4,final_alpha_beta_lmr,"(4, 1)->(3, 2)",-197,1335,121.8,274,32,0
-after_1_ply,3,interim_alpha_beta,"(0, 4)->(2, 4)",397,314,15.351,20,0,0
-after_1_ply,3,final_alpha_beta_lmr,"(0, 4)->(2, 4)",397,314,13.705,20,0,0
-after_1_ply,4,interim_alpha_beta,"(0, 4)->(2, 4)",0,724,86.166,211,0,0
-after_1_ply,4,final_alpha_beta_lmr,"(0, 4)->(2, 4)",0,724,65.836,211,0,0
-after_2_ply,3,interim_alpha_beta,"(2, 4)->(1, 4)",1094,283,14.424,30,0,0
-after_2_ply,3,final_alpha_beta_lmr,"(2, 4)->(1, 4)",1094,283,15.195,30,0,0
-after_2_ply,4,interim_alpha_beta,"(2, 4)->(1, 4)",-212,1054,105.178,264,0,0
-after_2_ply,4,final_alpha_beta_lmr,"(4, 4)->(3, 3)",-209,835,102.077,246,22,0
+position,depth,model,move,score,nodes,time_ms_median,cutoffs,reductions,researches,same_move_as_interim
+initial,3,interim_alpha_beta,"(4, 1)->(2, 3)",209,363,33.277,58,0,0,True
+initial,3,final_alpha_beta_lmr,"(4, 1)->(2, 3)",209,363,25.229,58,0,0,True
+initial,4,interim_alpha_beta,"(4, 1)->(3, 2)",-200,2048,168.706,344,0,0,True
+initial,4,final_alpha_beta_lmr,"(4, 1)->(3, 2)",-197,1335,166.845,274,32,0,True
+initial,5,interim_alpha_beta,"(4, 1)->(3, 2)",206,12887,943.213,1784,0,0,True
+initial,5,final_alpha_beta_lmr,"(4, 2)->(3, 1)",194,8824,775.614,1866,314,51,False
+after_1_ply,3,interim_alpha_beta,"(0, 4)->(2, 4)",397,314,19.259,20,0,0,True
+after_1_ply,3,final_alpha_beta_lmr,"(0, 4)->(2, 4)",397,314,20.294,20,0,0,True
+after_1_ply,4,interim_alpha_beta,"(0, 4)->(2, 4)",0,724,66.711,211,0,0,True
+after_1_ply,4,final_alpha_beta_lmr,"(0, 4)->(2, 4)",0,724,72.675,211,0,0,True
+after_1_ply,5,interim_alpha_beta,"(0, 4)->(2, 4)",394,8005,657.593,1036,0,0,True
+after_1_ply,5,final_alpha_beta_lmr,"(0, 4)->(2, 4)",306,3006,297.795,524,116,2,True
+after_2_ply,3,interim_alpha_beta,"(2, 4)->(1, 4)",1094,283,17.609,30,0,0,True
+after_2_ply,3,final_alpha_beta_lmr,"(2, 4)->(1, 4)",1094,283,18.127,30,0,0,True
+after_2_ply,4,interim_alpha_beta,"(2, 4)->(1, 4)",-212,1054,124.496,264,0,0,True
+after_2_ply,4,final_alpha_beta_lmr,"(4, 4)->(3, 3)",-209,835,115.008,246,22,0,False
+after_2_ply,5,interim_alpha_beta,"(4, 3)->(3, 3)",385,10704,999.799,2086,0,0,True
+after_2_ply,5,final_alpha_beta_lmr,"(4, 3)->(3, 3)",385,6522,754.004,1782,305,28,True
